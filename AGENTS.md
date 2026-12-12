@@ -117,9 +117,10 @@ Contents:
 - `apps/server/src/index.ts`: `if (!IS_DEMO_MODE)` → `if (false)` on the
   two S3 backup blocks (startup restore + 60s loop + SIGTERM final) — no
   R2 in this deployment; kills the per-minute "State backup failed" stack
-  spam and slow backup-waiting shutdown. Residual noise: one caught
-  `Room cleanup failed` line per 60s-idle room deletion — the room is
-  still removed regardless.
+  spam and slow backup-waiting shutdown.
+- `RoomManager.ts` idle cleanup always stops the room timers. It deletes
+  S3 objects only in non-demo mode with `S3_BUCKET_NAME` set. The global
+  manager still removes the empty room after the idle timeout.
 - `packages/shared/types/HTTPRequest.ts`: `UploadCompleteSchema.publicUrl`
   relaxed to `z.string()` — the plugin registers path-only `/media/<name>`
   URLs listeners resolve same-origin; upstream's absolute-URL check would
