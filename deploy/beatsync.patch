@@ -21,7 +21,7 @@ index 8e63157..712b3d1 100644
    }
  
 diff --git a/apps/server/src/managers/RoomManager.ts b/apps/server/src/managers/RoomManager.ts
-index cde1d4f..8370d37 100644
+index cde1d4f..d90f52c 100644
 --- a/apps/server/src/managers/RoomManager.ts
 +++ b/apps/server/src/managers/RoomManager.ts
 @@ -119,6 +119,10 @@ export class RoomManager {
@@ -125,6 +125,16 @@ index cde1d4f..8370d37 100644
    }
  
    processIP({
+@@ -1049,7 +1092,8 @@ export class RoomManager {
+     this.stopSpatialAudio();
+     this.stopHeartbeatChecking();
+
+-    if (!IS_DEMO_MODE) {
++    // FalconBeat can store audio on disk without an S3 bucket.
++    if (!IS_DEMO_MODE && process.env.S3_BUCKET_NAME?.trim()) {
+       try {
+         const result = await deleteObjectsWithPrefix(`room-${this.roomId}`);
+         console.log(`✅ Room ${this.roomId} objects deleted: ${result.deletedCount}`);
 diff --git a/apps/server/src/routes/websocket.ts b/apps/server/src/routes/websocket.ts
 index 03a994b..33aca39 100644
 --- a/apps/server/src/routes/websocket.ts
